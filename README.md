@@ -42,4 +42,3 @@ current color. You can only draw if you have nothing to play. "UNO!" is called f
 Winning gives 50 coins. The store sells card backs and table backgrounds (50-100 coins).
 Turn them on and off in the Inventory (in main menu).
 
-# 316-final-project
