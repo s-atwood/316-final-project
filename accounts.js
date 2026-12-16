@@ -5,7 +5,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 // Where the account files live.
-const WIN_REWARD = 50; // coins earned for every win
+const DATA_DIR = path.join(__dirname, 'data', 'accounts');
+const WIN_REWARD = 50; // coins  earned for every win
 
 // Everything the store sells.
 const CATALOG = {
