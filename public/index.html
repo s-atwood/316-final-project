@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uno</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar (hidden on login/create account page) -->
+  <header id="topbar" hidden>
+    <span class="logo">UNO</span>
+    <span id="who"></span>
+    <button id="btn-menu">Main Menu</button>
+    <button id="btn-logout">Logout</button>
+  </header>
+
+  <main>
+
+    <!-- Login -->
+    <section id="screen-login" class="screen">
+      <h1>Uno</h1>
+      <form id="login-form">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" autocomplete="username">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password">
+        <label class="check"><input id="remember" type="checkbox"> Remember username</label>
+        <button type="submit" id="btn-login">Login</button>
+        <button type="button" id="btn-to-create">Create Account</button>
+      </form>
+    </section>
+
+    <!-- Create account -->
+    <section id="screen-create" class="screen" hidden>
+      <h1>Create Account</h1>
+      <form id="create-form">
+        <label for="create-username">Username (3-20 letters, numbers or _)</label>
+        <input id="create-username" type="text" autocomplete="off">
+        <label for="create-password">Password (at least 4 characters)</label>
+        <input id="create-password" type="password" autocomplete="new-password">
+        <p>Pick your starter card back:</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="startBack" value="red"> <span class="card back back-red">UNO</span> Red</label>
+          <label class="choice"><input type="radio" name="startBack" value="blue"> <span class="card back back-blue">UNO</span> Blue</label>
+          <label class="choice"><input type="radio" name="startBack" value="green"> <span class="card back back-green">UNO</span> Green</label>
+        </div>
+        <button type="submit" id="btn-create">Create Account</button>
+        <button type="button" id="btn-back-login">Back to Login</button>
+      </form>
+    </section>
+
+    <!-- Main menu -->
+    <section id="screen-menu" class="screen" hidden>
+      <h1>Main Menu</h1>
+      <div class="menu-grid">
+        <button id="go-computer">Computer Battle</button>
+        <button id="go-pvp">PvP Battle</button>
+        <button id="go-leaderboard">Leaderboards</button>
+        <button id="go-account">Account Details</button>
+        <button id="go-inventory">Inventory</button>
+        <button id="go-store">Store</button>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="screen-leaderboard" class="screen" hidden>
+      <h1>Leaderboards</h1>
+      <p>Ranked by total wins (Computer Battle and PvP wins combined).</p>
+      <table id="lb-table"></table>
+      <button class="back">Back to Main Menu</button>
+    </section>
+
+    <!-- Account details -->
+    <section id="screen-account" class="screen" hidden>
+      <h1>Account Details</h1>
+      <table id="account-table"></table>
+      <button class="back">Close</button>
+    </section>
+
+    <!-- Inventory -->
+    <section id="screen-inventory" class="screen" hidden>
+      <h1>Inventory</h1>
+      <p>Everything you own. Turn each item on or off. Items you do not own are locked - buy them in the Store.</p>
+      <div id="inventory-body"></div>
+      <button class="back">Back to Main Menu</button>
+    </section>
+
+    <!-- Store -->
+    <section id="screen-store" class="screen" hidden>
+      <h1>Store</h1>
+      <p id="store-coins" class="coins"></p>
+      <div id="store-body"></div>
+      <button class="back">Back to Main Menu</button>
+    </section>
+
+    <!-- The game -->
+    <section id="screen-game" class="screen" hidden>
+      <div id="game-table">
+        <p id="turn-banner"></p>
+
+        <p>Opponent: <strong id="opp-name"></strong> (<span id="opp-count">0</span> cards)</p>
+        <div id="opp-hand" class="hand"></div>
+
+        <div id="middle">
+          <div class="pile">
+            <div id="draw-pile" class="card back">UNO</div>
+            <p>Draw pile: <span id="draw-count">0</span></p>
+          </div>
+          <div class="pile">
+            <div id="discard-pile" class="card"></div>
+            <p>Current color: <span id="color-swatch" class="swatch"></span> <span id="color-name"></span></p>
+          </div>
+        </div>
+
+        <p id="game-msg"></p>
+        <div id="my-hand" class="hand"></div>
+        <p>Your hand. Click a glowing card to play it.</p>
+        <button id="btn-draw">Draw a Card</button>
+      </div>
+
+      <!-- shown for: waiting for opponent, game over, game cancelled, connection lost -->
+      <div id="overlay" hidden>
+        <div class="box">
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-text"></p>
+          <div id="overlay-buttons"></div>
+        </div>
+      </div>
+
+      <!-- shown when you play a wild card -->
+      <div id="picker" hidden>
+        <div class="box">
+          <h2>Pick a color</h2>
+          <button class="pick pick-red" data-color="red">Red</button>
+          <button class="pick pick-yellow" data-color="yellow">Yellow</button>
+          <button class="pick pick-green" data-color="green">Green</button>
+          <button class="pick pick-blue" data-color="blue">Blue</button>
+          <p><button id="picker-cancel">Cancel</button></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

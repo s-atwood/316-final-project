@@ -1,0 +1,345 @@
+/* style.css - how everything looks */
+
+html {
+  font-size: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1b2a49, #4a1f5e);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1, h2 {
+  margin-top: 0.3em;
+}
+
+/* Top bar */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 3px solid #ffcc00;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffcc00;
+  letter-spacing: 3px;
+}
+#who {
+  flex: 1;
+}
+
+/* Buttons */
+button {
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 18px;
+  margin: 4px;
+  color: #222222;
+  background: #ffcc00;
+  border: 3px solid #ffcc00;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+button:hover {
+  background: #fff3a6;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+}
+button:focus-visible { /* selected with Tab key */
+  outline: 4px solid #ffffff;
+  outline-offset: 3px;
+}
+button:active { /* while  being clicked */
+  background: #e08a00;
+  transform: translateY(2px) scale(0.95);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  background: #999999;
+  border-color: #999999;
+}
+
+/* Forms */
+form label {
+  display: block;
+  margin-top: 12px;
+}
+input[type="text"], input[type="password"] {
+  font-size: 1rem;
+  padding: 8px;
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+  border: 3px solid #8899bb;
+  border-radius: 8px;
+}
+input[type="text"]:hover, input[type="password"]:hover {
+  border-color: #ffffff;
+}
+input[type="text"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: #ffcc00;
+  background: #fffbe0;
+}
+label.check, label.choice {
+  cursor: pointer;
+}
+label.check:hover, label.choice:hover {
+  color: #ffcc00;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ffcc00;
+}
+.choices {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.choice {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.menu-grid button {
+  padding: 24px;
+  font-size: 1.2rem;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+th, td {
+  padding: 8px 16px;
+  text-align: left;
+  border-bottom: 1px solid #8899bb;
+}
+tr.me td {
+  color: #ffcc00;
+  font-weight: bold;
+}
+.coins {
+  color: #ffcc00;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+/* Store and Inventory */
+.shop-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.item {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  width: 150px;
+}
+.item.locked {
+  opacity: 0.6;
+}
+.table-sample {
+  height: 60px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+}
+
+/* Cards */
+.card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 100px;
+  margin: 4px;
+  border: 3px solid #ffffff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+.red    { background: #d62d2d; }
+.yellow { background: #e6b800; color: #222222; }
+.green  { background: #2b9d44; }
+.blue   { background: #2a62d9; }
+.wild   { background: linear-gradient(135deg, #d62d2d 25%, #e6b800 25% 50%, #2b9d44 50% 75%, #2a62d9 75%); }
+
+/* the back of a card */
+.back          { background: #555555; color: #dddddd; font-size: 0.9rem; }
+.back-red      { background: #8e1b1b; }
+.back-blue     { background: #1b3f8e; }
+.back-green    { background: #1b6b2e; }
+.back-gold     { background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b); color: #3a2a00; }
+
+/* Game table */
+#game-table {
+  background: #1f6b3a;
+  border: 4px solid #0f3d20;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: center;
+}
+.table-night  { background: linear-gradient(#0b1033, #2b2f7a) !important; }
+.table-sunset { background: linear-gradient(#ff7e29, #b0306a) !important; }
+.table-ocean  { background: linear-gradient(#0a7c8c, #0b3d6b) !important; }
+
+#middle {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 10px 0;
+}
+.pile p {
+  margin: 4px;
+  font-size: 0.8rem;
+}
+.hand {
+  min-height: 108px;
+}
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+#game-msg {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+#turn-banner {
+  font-size: 1.4rem;
+  font-weight: bold;
+  min-height: 1.5em;
+  margin: 0 0 8px 0;
+}
+#turn-banner.mine {
+  color: #ffee66;
+  animation: pulse 1s infinite /* banner animation pulses when it's your turn */
+}
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+#my-hand .card {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#my-hand .card.playable { /* cards you are allowed to play glow */
+  opacity: 1;
+  cursor: pointer;
+  box-shadow: 0 0 12px 4px #ffffff;
+  transition: transform 0.15s;
+}
+#my-hand .card.playable:hover {
+  transform: translateY(-14px);
+  border-color: #ffee66;
+}
+#my-hand .card.playable:active {
+  transform: translateY(-4px) scale(0.92);
+}
+
+/* Animations */
+/* cards slide in when the game starts */
+.dealt {
+  animation: deal 0.5s ease-out backwards;
+} 
+@keyframes deal {
+  from { transform: translateY(-120px) rotate(-20deg); opacity: 0; }
+  to   { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+/* a card flying across the table (position set in script.js) */
+.flying {
+  position: fixed;
+  margin: 0;
+  z-index: 100;
+  transition: transform 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+/* pop-up boxes */
+#overlay, #picker {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+#overlay[hidden], #picker[hidden] {
+  display: none !important;
+}
+.box {
+  background: #26304d;
+  border: 4px solid #ffcc00;
+  border-radius: 16px;
+  padding: 25px;
+  max-width: 440px;
+  text-align: center;
+  animation: popup 0.3s ease-out; /* pop-up boxes grow in */
+}
+@keyframes popup {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.pick-red    { background: #d62d2d; color: #ffffff; border-color: #d62d2d; }
+.pick-yellow { background: #e6b800; border-color: #e6b800; }
+.pick-green  { background: #2b9d44; color: #ffffff; border-color: #2b9d44; }
+.pick-blue   { background: #2a62d9; color: #ffffff; border-color: #2a62d9; }
+.pick:hover  { border-color: #ffffff; filter: brightness(1.25); }
+.pick:active { filter: brightness(0.8); }
+
+@media (max-width: 600px) {
+  html { font-size: 18px; }
+  .card { width: 54px; height: 80px; font-size: 0.9rem; }
+  #middle { gap: 15px; }
+}
+
+/* keep the color buttons their own color when hovered */
+.pick-red:hover    { background: #d62d2d; }
+.pick-yellow:hover { background: #e6b800; }
+.pick-green:hover  { background: #2b9d44; }
+.pick-blue:hover   { background: #2a62d9; }

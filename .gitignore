@@ -1,0 +1,5 @@
+node_modules/
+# Account files are created at runtime (they hold password hashes) - keep them out of git
+data/accounts/*.json
+data/accounts/*.tmp
+.DS_Store
